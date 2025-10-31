@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergía - Presentación de Marca</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --coral: #eb6440;
+            --teal: #497174;
+            --salmon: #ce7777;
+            --dark-teal: #31585b;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --dark-gray: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark-gray);
+            overflow-x: hidden;
+            background: var(--white);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 50px;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 15px 50px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--coral), var(--teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: var(--dark-teal);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--coral);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--dark-teal) 0%, var(--teal) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: var(--coral);
+            border-radius: 50%;
+            top: -200px;
+            right: -200px;
+            opacity: 0.1;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: var(--salmon);
+            border-radius: 50%;
+            bottom: -150px;
+            left: -150px;
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-logo {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-circle {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            opacity: 0.9;
+        }
+
+        .hero-circle1 {
+            background: var(--coral);
+            top: 0;
+            left: 0;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .hero-circle2 {
+            background: var(--white);
+            top: 0;
+            right: 0;
+            animation: pulse 3s ease-in-out infinite 0.5s;
+        }
+
+        .hero-circle3 {
+            background: var(--salmon);
+            bottom: 0;
+            left: 0;
+            animation: pulse 3s ease-in-out infinite 1s;
+        }
+
+        .hero-circle4 {
+            background: rgba(255, 255, 255, 0.3);
+            bottom: 0;
+            right: 0;
+            animation: pulse 3s ease-in-out infinite 1.5s;
+        }
+
+        .hero h1 {
+            font-size: 6rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .hero-tagline {
+            font-size: 1.8rem;
+            font-weight: 300;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .scroll-indicator::before {
+            content: '↓';
+            font-size: 2rem;
+            color: white;
+            opacity: 0.7;
+        }
+
+        /* Sections */
+        section {
+            min-height: 100vh;
+            padding: 120px 50px;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 60px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--coral), var(--teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Introducción */
+        #introduccion {
+            background: var(--light-gray);
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .intro-text h3 {
+            font-size: 2rem;
+            color: var(--dark-teal);
+            margin-bottom: 20px;
+        }
+
+        .intro-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .highlight-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid var(--coral);
+            margin: 30px 0;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, var(--coral), var(--salmon));
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-box h4 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .stat-box p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Moodboard */
+        .moodboard-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .mood-item {
+            aspect-ratio: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .mood-item:hover {
+            transform: scale(1.05);
+        }
+
+        .mood-item.mood-1 {
+            background: linear-gradient(135deg, var(--coral), var(--salmon));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .mood-item.mood-2 {
+            background: linear-gradient(135deg, var(--teal), var(--dark-teal));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .mood-item.mood-3 {
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        /* Justificación */
+        #justificacion {
+            background: white;
+        }
+
+        .justification-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .justification-card {
+            background: var(--light-gray);
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--teal);
+        }
+
+        .justification-card h3 {
+            font-size: 1.8rem;
+            color: var(--dark-teal);
+            margin-bottom: 20px;
+        }
+
+        .justification-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .justification-card li {
+            padding: 15px 0;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #666;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .justification-card li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--coral);
+            font-weight: bold;
+        }
+
+        /* Marca */
+        #marca {
+            background: var(--light-gray);
+        }
+
+        .marca-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .logo-display {
+            background: white;
+            padding: 80px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .main-logo {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto;
+        }
+
+        .logo-circle {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            opacity: 0.9;
+        }
+
+        .marca-details h3 {
+            font-size: 2.5rem;
+            color: var(--dark-teal);
+            margin-bottom: 20px;
+        }
+
+        .marca-details p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .color-meanings {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .color-meaning {
+            padding: 20px;
+            border-radius: 15px;
+            color: white;
+        }
+
+        /* Retícula */
+        #reticula {
+            background: white;
+        }
+
+        .grid-system {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .grid-demo {
+            background: white;
+            padding: 60px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            position: relative;
+            margin: 40px 0;
+        }
+
+        .grid-lines {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            margin: 0 auto;
+            border: 2px solid #ddd;
+        }
+
+        .grid-logo {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 100px auto;
+        }
+
+        .protection-zone {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            border: 2px dashed var(--coral);
+            border-radius: 10px;
+        }
+
+        .x-measurement {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 700;
+            color: var(--coral);
+            font-size: 1.2rem;
+        }
+
+        .grid-specs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .spec-card {
+            background: var(--light-gray);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .spec-card h4 {
+            color: var(--dark-teal);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .spec-card p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Tipografía */
+        #tipografia {
+            background: var(--light-gray);
+        }
+
+        .typo-showcase {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .typo-hero {
+            background: linear-gradient(135deg, var(--dark-teal), var(--teal));
+            color: white;
+            padding: 80px;
+            border-radius: 30px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .typo-hero h2 {
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .typo-hero p {
+            font-size: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .typo-weights {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .weight-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .weight-card .weight-display {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--dark-teal);
+        }
+
+        .weight-300 { font-weight: 300; }
+        .weight-400 { font-weight: 400; }
+        .weight-600 { font-weight: 600; }
+        .weight-700 { font-weight: 700; }
+        .weight-800 { font-weight: 800; }
+        .weight-900 { font-weight: 900; }
+
+        /* Color */
+        #color {
+            background: white;
+        }
+
+        .color-palette-section {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .color-card {
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .color-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .color-sample {
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        .color-info {
+            background: white;
+            padding: 30px;
+        }
+
+        .color-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--dark-teal);
+        }
+
+        .color-info .hex {
+            font-family: 'Courier New', monospace;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .color-info p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Restricciones */
+        #restricciones {
+            background: var(--light-gray);
+        }
+
+        .restrictions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .restriction-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .restriction-card.dont {
+            border-top: 5px solid #ff4444;
+        }
+
+        .restriction-card.do {
+            border-top: 5px solid #44ff44;
+        }
+
+        .restriction-card h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .restriction-card.dont h3 {
+            color: #ff4444;
+        }
+
+        .restriction-card.do h3 {
+            color: #44aa44;
+        }
+
+        .restriction-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .restriction-card li {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        /* Soluciones */
+        #soluciones {
+            background: white;
+        }
+
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .solution-card {
+            background: var(--light-gray);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .solution-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .solution-card h3 {
+            font-size: 1.5rem;
+            color: var(--dark-teal);
+            margin-bottom: 15px;
+        }
+
+        .solution-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Aplicaciones */
+        #aplicaciones {
+            background: var(--light-gray);
+        }
+
+        .applications-showcase {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .application-card {
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .app-preview {
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            position: relative;
+        }
+
+        .app-preview.business-card {
+            background: linear-gradient(135deg, var(--dark-teal), var(--teal));
+        }
+
+        .app-preview.letterhead {
+            background: white;
+            border-bottom: 10px solid var(--coral);
+        }
+
+        .app-preview.social {
+            background: linear-gradient(135deg, var(--coral), var(--salmon));
+        }
+
+        .app-preview.merch {
+            background: var(--light-gray);
+        }
+
+        .app-preview.presentation {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .app-info {
+            padding: 30px;
+        }
+
+        .app-info h3 {
+            font-size: 1.8rem;
+            color: var(--dark-teal);
+            margin-bottom: 15px;
+        }
+
+        .app-info p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Conclusión */
+        #conclusion {
+            background: linear-gradient(135deg, var(--dark-teal) 0%, var(--teal) 100%);
+            color: white;
+            min-height: 80vh;
+        }
+
+        .conclusion-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .conclusion-content h2 {
+            color: white;
+            font-size: 3.5rem;
+            margin-bottom: 40px;
+        }
+
+        .conclusion-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .tech-badges {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .tech-badge {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.9;
+            }
+            50% {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero-tagline {
+                font-size: 1.2rem;
+            }
+
+            section {
+                padding: 80px 20px;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .intro-grid,
+            .marca-showcase,
+            .color-grid,
+            .restrictions-grid,
+            .applications-showcase {
+                grid-template-columns: 1fr;
+            }
+
+            .solutions-grid,
+            .typo-weights {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-row,
+            .color-meanings,
+            .grid-specs {
+                grid-template-columns: 1fr;
+            }
+
+            .moodboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">SYNERGÍA</div>
+            <ul class="nav-menu">
+                <li><a href="#hero">Inicio</a></li>
+                <li><a href="#introduccion">Introducción</a></li>
+                <li><a href="#justificacion">Justificación</a></li>
+                <li><a href="#marca">Marca</a></li>
+                <li><a href="#reticula">Retícula</a></li>
+                <li><a href="#tipografia">Tipografía</a></li>
+                <li><a href="#color">Color</a></li>
+                <li><a href="#restricciones">Restricciones</a></li>
+                <li><a href="#soluciones">Soluciones</a></li>
+                <li><a href="#aplicaciones">Aplicaciones</a></li>
+                <li><a href="#conclusion">Conclusión</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section / Portada -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-logo">
+                <div class="hero-circle hero-circle1"></div>
+                <div class="hero-circle hero-circle2"></div>
+                <div class="hero-circle hero-circle3"></div>
+                <div class="hero-circle hero-circle4"></div>
+            </div>
+            <h1>SYNERGÍA</h1>
+            <p class="hero-tagline">Innovación con propósito, impacto con estrategia</p>
+            <p class="hero-subtitle">"Transformamos el propósito en ventaja competitiva"</p>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <!-- Introducción -->
+    <section id="introduccion">
+        <div class="container">
+            <h2 class="section-title reveal">Introducción</h2>
+            
+            <div class="intro-grid reveal">
+                <div class="intro-text">
+                    <h3>¿Qué es Synergía?</h3>
+                    <p>Synergía es una consultoría especializada en innovación social empresarial que cataliza la transformación de organizaciones mediante la integración estratégica de valor social en sus modelos de negocio.</p>
+                    
+                    <div class="highlight-box">
+                        <h4 style="color: var(--dark-teal); margin-bottom: 15px; font-size: 1.3rem;">Modelo de Negocio</h4>
+                        <p><strong>Tipo:</strong> Consultoría B2B especializada</p>
+                        <p><strong>Sector:</strong> Innovación social y sostenibilidad empresarial</p>
+                        <p><strong>Enfoque:</strong> Servicios profesionales de alto valor agregado</p>
+                    </div>
+
+                    <h3 style="margin-top: 40px;">Oportunidad de Mercado</h3>
+                    <p>En México, el 87% de las empresas reconocen la importancia de la responsabilidad social, pero solo el 32% cuenta con estrategias estructuradas de impacto.</p>
+                </div>
+
+                <div>
+                    <h3 style="margin-bottom: 30px; color: var(--dark-teal);">Servicios Principales</h3>
+                    <div class="stats-row">
+                        <div class="stat-box">
+                            <h4>🌍</h4>
+                            <p>Estrategias ESG</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4>🤝</h4>
+                            <p>RSE Corporativa</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4>♻️</h4>
+                            <p>Modelos Sostenibles</p>
+                        </div>
+                    </div>
+                    <div class="stats-row">
+                        <div class="stat-box">
+                            <h4>📊</h4>
+                            <p>Medición de Impacto</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4>🚀</h4>
+                            <p>Transformación Cultural</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4>💼</h4>
+                            <p>Valor Compartido</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Moodboard -->
+            <h3 style="font-size: 2.5rem; margin-top: 80px; margin-bottom: 40px; text-align: center; color: var(--dark-teal);" class="reveal">Moodboard</h3>
+            <div class="moodboard-grid reveal">
+                <div class="mood-item mood-1">💡</div>
+                <div class="mood-item mood-2">INNOVACIÓN</div>
+                <div class="mood-item mood-2">ESTRATEGIA</div>
+                <div class="mood-item mood-1">🎯</div>
+                
+                <div class="mood-item mood-2">IMPACTO</div>
+                <div class="mood-item mood-3">🌱</div>
+                <div class="mood-item mood-1">🚀</div>
+                <div class="mood-item mood-2">SOSTENIBILIDAD</div>
+                
+                <div class="mood-item mood-1">🌍</div>
+                <div class="mood-item mood-2">PROPÓSITO</div>
+                <div class="mood-item mood-2">TRANSFORMACIÓN</div>
+                <div class="mood-item mood-3">♻️</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Justificación de Marca -->
+    <section id="justificacion">
+        <div class="container">
+            <h2 class="section-title reveal">Justificación de Marca</h2>
+            
+            <div class="justification-content reveal">
+                <div class="justification-card">
+                    <h3>¿Por qué Synergía?</h3>
+                    <p>El nombre "Synergía" representa la esencia misma de nuestro enfoque: la colaboración estratégica entre diferentes elementos que crea un valor mayor que la suma de sus partes.</p>
+                </div>
+
+                <div class="justification-card">
+                    <h3>Razones Estratégicas</h3>
+                    <ul>
+                        <li><strong>Claridad de Propósito:</strong> El nombre comunica inmediatamente nuestro enfoque en crear relaciones sinérgicas entre empresas, sociedad y ambiente</li>
+                        <li><strong>Diferenciación:</strong> En un mercado saturado de consultoras genéricas, Synergía posiciona claramente nuestra especialización</li>
+                        <li><strong>Memorabilidad:</strong> Un nombre único, fácil de pronunciar y recordar en mercados hispanoparlantes</li>
+                        <li><strong>Escalabilidad Global:</strong> Funciona tanto en español como en inglés, facilitando expansión internacional</li>
+                        <li><strong>Valores Implícitos:</strong> Transmite colaboración, integración e impacto colectivo</li>
+                    </ul>
+                </div>
+
+                <div class="justification-card">
+                    <h3>Ventaja Competitiva</h3>
+                    <p>Mientras nuestros competidores se enfocan en aspectos técnicos (MAKEN, UNBOXED) o conceptos abstractos (Cirklo), Synergía comunica directamente el resultado que buscan nuestros clientes: crear valor compartido a través de la colaboración estratégica.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Presentación de Marca -->
+    <section id="marca">
+        <div class="container">
+            <h2 class="section-title reveal">Presentación de Marca</h2>
+            
+            <div class="marca-showcase reveal">
+                <div class="logo-display">
+                    <div class="main-logo">
+                        <div class="logo-circle" style="background: #eb6440; top: 0; left: 0; width: 120px; height: 120px;"></div>
+                        <div class="logo-circle" style="background: #497174; top: 0; right: 0; width: 120px; height: 120px;"></div>
+                        <div class="logo-circle" style="background: #ce7777; bottom: 0; left: 0; width: 120px; height: 120px;"></div>
+                        <div class="logo-circle" style="background: #31585b; bottom: 0; right: 0; width: 120px; height: 120px;"></div>
+                    </div>
+                    <h2 style="font-size: 3rem; margin-top: 40px; color: var(--dark-teal);">SYNERGÍA</h2>
+                </div>
+
+                <div class="marca-details">
+                    <h3>Símbolo Visual</h3>
+                    <p>Cuatro círculos entrelazados que representan la sinergia entre diferentes stakeholders:</p>
+                    
+                    <div class="color-meanings">
+                        <div class="color-meaning" style="background: #eb6440;">
+                            <strong>Empresa</strong><br>
+                            Innovación y energía
+                        </div>
+                        <div class="color-meaning" style="background: #497174;">
+                            <strong>Sociedad</strong><br>
+                            Equilibrio y confianza
+                        </div>
+                        <div class="color-meaning" style="background: #ce7777;">
+                            <strong>Ambiente</strong><br>
+                            Calidez y conexión
+                        </div>
+                        <div class="color-meaning" style="background: #31585b;">
+                            <strong>Gobierno</strong><br>
+                            Profesionalismo y solidez
+                        </div>
+                    </div>
+
+                    <p style="margin-top: 30px;">El diseño circular representa continuidad, colaboración y el ciclo virtuoso que se crea cuando estos cuatro elementos trabajan en armonía.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Retícula y Área de Protección -->
+    <section id="reticula">
+        <div class="container">
+            <h2 class="section-title reveal">Retícula y Área de Protección</h2>
+            
+            <div class="grid-system reveal">
+                <div class="grid-demo">
+                    <div class="grid-lines">
+                        <div class="grid-logo">
+                            <div class="logo-circle" style="background: #eb6440; top: 0; left: 0; width: 80px; height: 80px;"></div>
+                            <div class="logo-circle" style="background: #497174; top: 0; right: 0; width: 80px; height: 80px;"></div>
+                            <div class="logo-circle" style="background: #ce7777; bottom: 0; left: 0; width: 80px; height: 80px;"></div>
+                            <div class="logo-circle" style="background: #31585b; bottom: 0; right: 0; width: 80px; height: 80px;"></div>
+                        </div>
+                        <div class="protection-zone"></div>
+                        <div class="x-measurement">X = Altura del círculo</div>
+                    </div>
+                </div>
+
+                <div class="grid-specs">
+                    <div class="spec-card">
+                        <h4>Área Mínima</h4>
+                        <p>1.5X de espacio libre alrededor del logo</p>
+                    </div>
+                    <div class="spec-card">
+                        <h4>Tamaño Mínimo</h4>
+                        <p>30mm en impreso<br>100px en digital</p>
+                    </div>
+                    <div class="spec-card">
+                        <h4>Proporción</h4>
+                        <p>Siempre mantener relación 1:1 entre ancho y alto</p>
+                    </div>
+                </div>
+
+                <p style="margin-top: 40px; font-size: 1.2rem; color: #666; line-height: 1.8;">
+                    <strong>Unidad X:</strong> La unidad de medida "X" corresponde al diámetro de un círculo individual del logo. Esta medida asegura coherencia visual y respeto del espacio del símbolo en todas sus aplicaciones.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tipografía -->
+    <section id="tipografia">
+        <div class="container">
+            <h2 class="section-title reveal">Tipografía Corporativa</h2>
+            
+            <div class="typo-showcase reveal">
+                <div class="typo-hero">
+                    <h2>Poppins</h2>
+                    <p>Nuestra familia tipográfica principal</p>
+                </div>
+
+                <div class="typo-weights">
+                    <div class="weight-card">
+                        <div class="weight-display weight-300">Aa</div>
+                        <h4>Light (300)</h4>
+                        <p>Textos secundarios y descripciones</p>
+                    </div>
+                    <div class="weight-card">
+                        <div class="weight-display weight-400">Aa</div>
+                        <h4>Regular (400)</h4>
+                        <p>Cuerpo de texto principal</p>
+                    </div>
+                    <div class="weight-card">
+                        <div class="weight-display weight-600">Aa</div>
+                        <h4>SemiBold (600)</h4>
+                        <p>Subtítulos y énfasis</p>
+                    </div>
+                    <div class="weight-card">
+                        <div class="weight-display weight-700">Aa</div>
+                        <h4>Bold (700)</h4>
+                        <p>Títulos secundarios</p>
+                    </div>
+                    <div class="weight-card">
+                        <div class="weight-display weight-800">Aa</div>
+                        <h4>ExtraBold (800)</h4>
+                        <p>Títulos principales</p>
+                    </div>
+                    <div class="weight-card">
+                        <div class="weight-display weight-900">Aa</div>
+                        <h4>Black (900)</h4>
+                        <p>Titulares de impacto</p>
+                    </div>
+                </div>
+
+                <div style="background: white; padding: 40px; border-radius: 20px; margin-top: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                    <h3 style="color: var(--dark-teal); margin-bottom: 20px;">¿Por qué Poppins?</h3>
+                    <p style="font-size: 1.1rem; line-height: 1.8; color: #666;">
+                        Poppins es una tipografía geométrica sans-serif que transmite modernidad, accesibilidad y profesionalismo. Su estructura clara y legible en pantalla la hace perfecta para comunicación digital, mientras que su variedad de pesos nos permite crear jerarquías visuales efectivas. Además, su naturaleza amigable pero profesional refleja perfectamente los valores de Synergía: innovación con propósito.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Color -->
+    <section id="color">
+        <div class="container">
+            <h2 class="section-title reveal">Paleta de Color</h2>
+            
+            <div class="color-palette-section reveal">
+                <div class="color-grid">
+                    <div class="color-card">
+                        <div class="color-sample" style="background: #eb6440;">
+                            #EB6440
+                        </div>
+                        <div class="color-info">
+                            <h3>Coral Vibrante</h3>
+                            <p class="hex" style="color: #eb6440;">#EB6440</p>
+                            <p><strong>Uso:</strong> Color principal de acción, CTAs, elementos de destacado</p>
+                            <p><strong>Representa:</strong> Innovación, energía, pasión por el cambio social</p>
+                            <p><strong>RGB:</strong> 235, 100, 64</p>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-sample" style="background: #497174;">
+                            #497174
+                        </div>
+                        <div class="color-info">
+                            <h3>Verde Azulado</h3>
+                            <p class="hex" style="color: #497174;">#497174</p>
+                            <p><strong>Uso:</strong> Títulos, elementos estructurales, fondos</p>
+                            <p><strong>Representa:</strong> Equilibrio, confianza, sostenibilidad</p>
+                            <p><strong>RGB:</strong> 73, 113, 116</p>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-sample" style="background: #ce7777;">
+                            #CE7777
+                        </div>
+                        <div class="color-info">
+                            <h3>Rosa Salmón</h3>
+                            <p class="hex" style="color: #ce7777;">#CE7777</p>
+                            <p><strong>Uso:</strong> Acentos, elementos secundarios, ilustraciones</p>
+                            <p><strong>Representa:</strong> Calidez, humanidad, conexión emocional</p>
+                            <p><strong>RGB:</strong> 206, 119, 119</p>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-sample" style="background: #31585b;">
+                            #31585B
+                        </div>
+                        <div class="color-info">
+                            <h3>Verde Profundo</h3>
+                            <p class="hex" style="color: #31585b;">#31585B</p>
+                            <p><strong>Uso:</strong> Textos principales, elementos institucionales</p>
+                            <p><strong>Representa:</strong> Profesionalismo, solidez, credibilidad</p>
+                            <p><strong>RGB:</strong> 49, 88, 91</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                    <h3 style="color: var(--dark-teal); margin-bottom: 20px; font-size: 2rem;">Armonía Cromática</h3>
+                    <p style="font-size: 1.1rem; line-height: 1.8; color: #666; margin-bottom: 20px;">
+                        Nuestra paleta combina calidez y profesionalismo, creando un balance visual que refleja nuestra misión de unir propósito social con resultados de negocio.
+                    </p>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+                        <div>
+                            <h4 style="color: var(--coral); margin-bottom: 10px;">Colores Cálidos</h4>
+                            <p style="color: #666;">Coral y Salmón aportan energía, pasión y calidez humana</p>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--teal); margin-bottom: 10px;">Colores Fríos</h4>
+                            <p style="color: #666;">Verdes aportan equilibrio, confianza y profesionalismo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Restricciones -->
+    <section id="restricciones">
+        <div class="container">
+            <h2 class="section-title reveal">Restricciones de Uso</h2>
+            
+            <div class="restrictions-grid reveal">
+                <div class="restriction-card dont">
+                    <h3>❌ NO HACER</h3>
+                    <ul>
+                        <li>No distorsionar las proporciones del logo</li>
+                        <li>No cambiar los colores corporativos</li>
+                        <li>No agregar efectos, sombras o relieves al logo</li>
+                        <li>No usar el logo sobre fondos con patrones complejos</li>
+                        <li>No rotar el logo más de 5 grados</li>
+                        <li>No separar los elementos del símbolo</li>
+                        <li>No usar tipografías diferentes a Poppins</li>
+                        <li>No colocar el logo en fondos de bajo contraste</li>
+                    </ul>
+                </div>
+
+                <div class="restriction-card do">
+                    <h3>✅ SÍ HACER</h3>
+                    <ul>
+                        <li>Mantener siempre las proporciones originales</li>
+                        <li>Respetar el área de protección mínima</li>
+                        <li>Usar sobre fondos de alto contraste</li>
+                        <li>Aplicar la versión monocromática cuando sea necesario</li>
+                        <li>Seguir la guía de tamaños mínimos</li>
+                        <li>Usar los colores corporativos oficiales</li>
+                        <li>Mantener la legibilidad en todos los tamaños</li>
+                        <li>Consultar el manual de marca ante dudas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Soluciones -->
+    <section id="soluciones">
+        <div class="container">
+            <h2 class="section-title reveal">Soluciones de Marca</h2>
+            
+            <div class="solutions-grid reveal">
+                <div class="solution-card">
+                    <div class="solution-icon">🎨</div>
+                    <h3>Versión a Color</h3>
+                    <p>Uso principal en todos los materiales digitales e impresos con fondo claro</p>
+                </div>
+
+                <div class="solution-card">
+                    <div class="solution-icon">⚫</div>
+                    <h3>Versión Monocromática</h3>
+                    <p>Para impresiones en un solo color o aplicaciones especiales</p>
+                </div>
+
+                <div class="solution-card">
+                    <div class="solution-icon">⚪</div>
+                    <h3>Versión Inversa</h3>
+                    <p>Para usar sobre fondos oscuros manteniendo legibilidad</p>
+                </div>
+
+                <div class="solution-card">
+                    <div class="solution-icon">📐</div>
+                    <h3>Versión Isótipo</h3>
+                    <p>Solo el símbolo para aplicaciones de espacio reducido</p>
+                </div>
+
+                <div class="solution-card">
+                    <div class="solution-icon">📝</div>
+                    <h3>Versión Horizontal</h3>
+                    <p>Logo + nombre en disposición horizontal para headers</p>
+                </div>
+
+                <div class="solution-card">
+                    <div class="solution-icon">📱</div>
+                    <h3>Versión App Icon</h3>
+                    <p>Adaptación cuadrada del símbolo para aplicaciones móviles</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Aplicaciones -->
+    <section id="aplicaciones">
+        <div class="container">
+            <h2 class="section-title reveal">5 Aplicaciones de Branding</h2>
+            
+            <div class="applications-showcase reveal">
+                <div class="application-card">
+                    <div class="app-preview business-card">
+                        <div style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); width: 350px;">
+                            <div style="width: 60px; height: 60px; position: relative; margin-bottom: 20px;">
+                                <div style="position: absolute; width: 25px; height: 25px; border-radius: 50%; background: #eb6440; top: 0; left: 0;"></div>
+                                <div style="position: absolute; width: 25px; height: 25px; border-radius: 50%; background: #497174; top: 0; right: 0;"></div>
+                                <div style="position: absolute; width: 25px; height: 25px; border-radius: 50%; background: #ce7777; bottom: 0; left: 0;"></div>
+                                <div style="position: absolute; width: 25px; height: 25px; border-radius: 50%; background: #31585b; bottom: 0; right: 0;"></div>
+                            </div>
+                            <h4 style="color: #31585b; font-size: 1.5rem; margin-bottom: 5px;">Ana García</h4>
+                            <p style="color: #eb6440; font-weight: 600;">Consultora Senior</p>
+                            <p style="color: #666; font-size: 0.9rem; margin-top: 15px;">ana.garcia@synergia.mx</p>
+                            <p style="color: #666; font-size: 0.9rem;">+52 33 1234 5678</p>
+                        </div>
+                    </div>
+                    <div class="app-info">
+                        <h3>1. Tarjetas de Presentación</h3>
+                        <p>Diseño minimalista que refleja profesionalismo y modernidad. El logo en esquina superior con información jerárquica clara.</p>
+                    </div>
+                </div>
+
+                <div class="application-card">
+                    <div class="app-preview letterhead">
+                        <div style="width: 100%; max-width: 400px;">
+                            <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 30px;">
+                                <div style="width: 50px; height: 50px; position: relative;">
+                                    <div style="position: absolute; width: 20px; height: 20px; border-radius: 50%; background: #eb6440; top: 0; left: 0;"></div>
+                                    <div style="position: absolute; width: 20px; height: 20px; border-radius: 50%; background: #497174; top: 0; right: 0;"></div>
+                                    <div style="position: absolute; width: 20px; height: 20px; border-radius: 50%; background: #ce7777; bottom: 0; left: 0;"></div>
+                                    <div style="position: absolute; width: 20px; height: 20px; border-radius: 50%; background: #31585b; bottom: 0; right: 0;"></div>
+                                </div>
+                                <h3 style="color: #31585b; font-size: 2rem; font-weight: 800;">SYNERGÍA</h3>
+                            </div>
+                            <div style="height: 200px; border-left: 3px solid #f5f5f5; padding-left: 20px;">
+                                <div style="width: 80%; height: 8px; background: #f5f5f5; margin-bottom: 10px;"></div>
+                                <div style="width: 90%; height: 8px; background: #f5f5f5; margin-bottom: 10px;"></div>
+                                <div style="width: 75%; height: 8px; background: #f5f5f5; margin-bottom: 20px;"></div>
+                                <div style="width: 85%; height: 8px; background: #f5f5f5; margin-bottom: 10px;"></div>
+                                <div style="width: 70%; height: 8px; background: #f5f5f5;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="app-info">
+                        <h3>2. Papelería Corporativa</h3>
+                        <p>Membrete elegante con logo y línea de marca. Espacio amplio para contenido manteniendo identidad visual.</p>
+                    </div>
+                </div>
+
+                <div class="application-card">
+                    <div class="app-preview social">
+                        <div style="background: white; padding: 30px; border-radius: 20px; width: 350px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                            <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                                <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #31585b, #497174); border-radius: 50%;"></div>
+                                <div>
+                                    <h4 style="color: #31585b; font-weight: 700;">Synergía</h4>
+                                    <p style="color: #666; font-size: 0.9rem;">@synergia_mx</p>
+                                </div>
+                            </div>
+                            <p style="color: #31585b; font-weight: 600; font-size: 1.1rem; line-height: 1.6;">
+                                Transformamos el propósito en ventaja competitiva 🚀
+                            </p>
+                            <div style="margin-top: 20px; height: 150px; background: linear-gradient(135deg, #497174, #31585b); border-radius: 10px;"></div>
+                        </div>
+                    </div>
+                    <div class="app-info">
+                        <h3>3. Redes Sociales</h3>
+                        <p>Templates consistentes para LinkedIn, Instagram y Twitter que mantienen la identidad de marca en digital.</p>
+                    </div>
+                </div>
+
+                <div class="application-card">
+                    <div class="app-preview merch">
+                        <div style="text-align: center;">
+                            <div style="width: 200px; height: 250px; background: white; margin: 0 auto; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center;">
+                                <div style="width: 100px; height: 100px; position: relative;">
+                                    <div style="position: absolute; width: 40px; height: 40px; border-radius: 50%; background: #eb6440; top: 0; left: 0;"></div>
+                                    <div style="position: absolute; width: 40px; height: 40px; border-radius: 50%; background: #497174; top: 0; right: 0;"></div>
+                                    <div style="position: absolute; width: 40px; height: 40px; border-radius: 50%; background: #ce7777; bottom: 0; left: 0;"></div>
+                                    <div style="position: absolute; width: 40px; height: 40px; border-radius: 50%; background: #31585b; bottom: 0; right: 0;"></div>
+                                </div>
+                            </div>
+                            <p style="margin-top: 20px; color: #31585b; font-weight: 700; font-size: 1.2rem;">SYNERGÍA</p>
+                        </div>
+                    </div>
+                    <div class="app-info">
+                        <h3>4. Merchandising</h3>
+                        <p>Aplicación del logo en productos promocionales: libretas, tazas, playeras, y material corporativo.</p>
+                    </div>
+                </div>
+
+                <div class="application-card">
+                    <div class="app-preview presentation">
+                        <div style="width: 100%; max-width: 450px; background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                                <div style="width: 40px; height: 40px; position: relative;">
+                                    <div style="position: absolute; width: 16px; height: 16px; border-radius: 50%; background: #eb6440; top: 0; left: 0;"></div>
+                                    <div style="position: absolute; width: 16px; height: 16px; border-radius: 50%; background: #497174; top: 0; right: 0;"></div>
+                                    <div style="position: absolute; width: 16px; height: 16px; border-radius: 50%; background: #ce7777; bottom: 0; left: 0;"></div>
+                                    <div style="position: absolute; width: 16px; height: 16px; border-radius: 50%; background: #31585b; bottom: 0; right: 0;"></div>
+                                </div>
+                                <span style="color: #999; font-size: 0.9rem;">01</span>
+                            </div>
+                            <h3 style="color: #31585b; font-size: 2rem; font-weight: 800; margin-bottom: 15px;">Transformación Empresarial</h3>
+                            <div style="width: 100%; height: 120px; background: linear-gradient(135deg, #eb6440, #ce7777); border-radius: 10px; margin-bottom: 15px;"></div>
+                            <div style="width: 80%; height: 8px; background: #f5f5f5; margin-bottom: 8px;"></div>
+                            <div style="width: 60%; height: 8px; background: #f5f5f5;"></div>
+                        </div>
+                    </div>
+                    <div class="app-info">
+                        <h3>5. Presentaciones</h3>
+                        <p>Templates profesionales para pitch decks y presentaciones corporativas con diseño limpio y enfocado.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusión -->
+    <section id="conclusion">
+        <div class="container">
+            <div class="conclusion-content">
+                <h2 class="reveal">Conclusión</h2>
+                
+                <div class="conclusion-text reveal">
+                    <p style="font-size: 1.5rem; font-weight: 600; margin-bottom: 30px;">
+                        Synergía representa más que una marca: es un compromiso con la transformación empresarial responsable.
+                    </p>
+                    
+                    <p>
+                        La identidad visual creada refleja perfectamente nuestros valores: innovación, profesionalismo y propósito social. Cada elemento del sistema de marca ha sido diseñado estratégicamente para comunicar confianza, modernidad y el espíritu colaborativo que nos define.
+                    </p>
+
+                    <p style="margin-top: 30px;">
+                        <strong>Sobre el uso de IA:</strong> En el desarrollo de esta presentación y del branding de Synergía, se utilizó inteligencia artificial como herramienta complementaria para optimizar procesos creativos, generar variaciones de diseño y acelerar la iteración de conceptos. Sin embargo, todas las decisiones estratégicas, conceptuales y de diseño final fueron tomadas con criterio humano profesional.
+                    </p>
+
+                    <p style="margin-top: 20px;">
+                        <strong>Valor de UX/UI:</strong> La experiencia de usuario es fundamental para Synergía. Esta presentación web en lugar de diapositivas tradicionales demuestra nuestro compromiso con la innovación y la experiencia interactiva. El diseño responsive, las animaciones sutiles y la navegación intuitiva reflejan los estándares de calidad que aplicamos en todos nuestros servicios.
+                    </p>
+                </div>
+
+                <div class="tech-badges reveal">
+                    <span class="tech-badge">🎨 Diseño UX/UI</span>
+                    <span class="tech-badge">🤖 IA Asistida</span>
+                    <span class="tech-badge">💻 Responsive Design</span>
+                    <span class="tech-badge">✨ Animaciones CSS</span>
+                    <span class="tech-badge">🎯 Estrategia de Marca</span>
+                </div>
+
+                <div style="margin-top: 60px; padding: 40px; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border-radius: 20px;" class="reveal">
+                    <h3 style="font-size: 2rem; margin-bottom: 20px;">Siguientes Pasos</h3>
+                    <p style="font-size: 1.1rem; line-height: 1.8;">
+                        Con esta identidad sólida, Synergía está lista para conquistar el mercado de consultoría de innovación social en México y expandirse a toda Latinoamérica. El manual de marca completo garantiza consistencia en todas las aplicaciones futuras, mientras que la flexibilidad del sistema permite adaptarse a nuevos canales y tecnologías.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Reveal on scroll
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+
+        window.addEventListener('scroll', reveal);
+        reveal(); // Check on load
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
